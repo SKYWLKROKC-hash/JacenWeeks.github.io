@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Globe valve analysis</title>
+<link rel="stylesheet" href="../../styles.css">
+<script>
+function nextFile(img){
+  var f=img.closest('figure'), a=img.parentNode, names=img.dataset.names.split('|');
+  var list=[]; names.forEach(function(n){['.png','.PNG','.jpg','.JPG'].forEach(function(e){list.push(n+e)})});
+  var i=+img.dataset.i||0;
+  if(i<list.length){img.dataset.i=i+1; img.src=a.href='../../assets/images/'+encodeURIComponent(list[i]); return}
+  img.onerror=null;
+  var pdfs=[]; names.forEach(function(n){pdfs.push(n+'.pdf',n+'.PDF')});
+  (function tryPdf(k){
+    if(k>=pdfs.length){f.remove(); return}
+    var u='../../assets/images/'+encodeURIComponent(pdfs[k]);
+    fetch(u,{method:'HEAD'}).then(function(r){ if(r.ok){a.href=u; a.textContent='Open drawing (PDF)'} else tryPdf(k+1) });
+  })(0);
+}
+</script>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="../../">JW</a>
+  <nav><a href="../../index.html#projects">Projects</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#contact">Contact</a></nav>
+</header>
+<main class="wrap">
+<h1>Globe valve analysis</h1><p class="tools">Design class, SolidWorks and ANSYS</p><h2>Overview</h2>
+<p>I drew the globe valve body in SolidWorks. The design is documented with a static structural report and a water flow (CFD) report from ANSYS.</p>
+<div class="grid"><figure><a href="../../assets/images/valve-model.png"><img src="../../assets/images/valve-model.png" alt="Valve body model" onerror="this.closest('figure').remove()"></a><figcaption>Valve body model</figcaption></figure><figure><a href="../../assets/images/valve-drawing.png"><img data-names="Globe Valve Body|Globe_Valve_Body|valve-drawing" src="../../assets/images/valve-drawing.png" alt="Dimensioned drawing" onerror="nextFile(this)"></a><figcaption>Dimensioned drawing</figcaption></figure></div><h2>Reports</h2>
+<p><a class="btn" href="../../assets/docs/Static_Structural_Report.pdf">Read the structural report</a> <a class="btn" href="../../assets/docs/Fluid_Report.pdf">Read the flow report</a></p>
+<p><a class="btn" href="../../index.html#projects">Back to projects</a></p>
+</main>
+<footer class="wrap">© 2026 Jacen Weeks</footer>
+</body>
+</html>
